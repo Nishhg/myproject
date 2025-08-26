@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<style>
+	body {
+		font-family: Arial, sans-serif;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: 100vh;
+		margin: 0;
+		background: #f0f0f0;
+	}
+
+.container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 300px;
+    text-align: center;
+}
+
+.toggle {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    margin-bottom: 20px;
+    border: 2px solid #007bff;
+    border-radius: 25px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.toggle input[type="radio"] {
+    display: none;
+}
+
+.toggle label {
+    width: 50%;
+    height: 100%;
+    line-height: 36px;
+    cursor: pointer;
+    z-index: 1;
+    color: #007bff;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.toggle .slider {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 50%;
+    height: 100%;
+    background: #007bff;
+    border-radius: 25px;
+    transition: left 0.3s;
+}
+
+#user:checked ~ .slider {
+    left: 2px;
+}
+
+#admin:checked ~ .slider {
+    left: calc(50% + 2px);
+}
+
+#user:checked ~ .user-label {
+    color: #fff;
+}
+
+#admin:checked ~ .admin-label {
+    color: #fff;
+}
+
+.login-form h2 {
+    margin: 0 0 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #007bff;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #0056b3;
+}
+</style>
+<body>
+    <div class="container">
+        <div class="toggle">
+            <input type="radio" name="role" id="user" checked>
+            <input type="radio" name="role" id="admin">
+            <label for="user" class="user-label">User</label>
+            <label for="admin" class="admin-label">Admin</label>
+            <div class="slider"></div>
+        </div>
+        <div class="login-form">
+            <h2>Login</h2>
+            <form action="#">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
